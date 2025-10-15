@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .gallery-item {
+      width: 200px;
+      cursor: pointer;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: border 0.2s;
+    }
+    .gallery-item:hover {
+      border: 2px solid #007bff;
+    }
+    .gallery-item img, .gallery-item video {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 80vw;
+      max-height: 80vh;
+      overflow: auto;
+      position: relative;
+    }
+    .modal-content img, .modal-content video {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      display: block;
+      margin: auto;
+    }
+    .close {
+      position: absolute;
+      top: 10px; right: 10px;
+      font-size: 2em;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <!-- Images -->
+    <div class="gallery-item" data-type="image" data-src="https://placekitten.com/600/400">
+      <img src="https://placekitten.com/200/150" alt="Cute kitten">
+    </div>
+    <div class="gallery-item" data-type="image" data-src="https://placekitten.com/601/401">
+      <img src="https://placekitten.com/201/151" alt="Another kitten">
+    </div>
+    <!-- Videos -->
+    <div class="gallery-item" data-type="video" data-src="https://www.w3schools.com/html/mov_bbb.mp4">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted></video>
+    </div>
+    <div class="gallery-item" data-type="video" data-src="https://www.w3schools.com/html/movie.mp4">
+      <video src="https://www.w3schools.com/html/movie.mp4" muted></video>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modal-content">
+      <span class="close" id="close">&times;</span>
+      <!-- Media will be inserted here -->
+    </div>
+  </div>
+
+  <script>
+    // Get all gallery items
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeBtn = document.getElementById('close');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const type = item.getAttribute('data-type');
+        const src = item.getAttribute('data-src');
+        modalContent.querySelectorAll('img, video').forEach(el => el.remove());
+        let media;
+        if (type === 'image') {
+          media = document.createElement('img');
+          media.src = src;
+        } else if (type === 'video') {
+          media = document.createElement('video');
+          media.src = src;
+          media.controls = true;
+          media.autoplay = true;
+        }
+        modalContent.appendChild(media);
+        modal.style.display = 'flex';
+      });
+    });
+
+    closeBtn.onclick = function() {
+      modal.style.display = 'none';
+      modalContent.querySelectorAll('img, video').forEach(el => el.remove());
+    };
+
+    // Optional: Close modal when clicking outside content
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modalContent.querySelectorAll('img, video').forEach(el => el.remove());
+      }
+    };
+  </script>
+</body>
+</html>
